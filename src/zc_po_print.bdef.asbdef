@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_PO_PRINT alias POPrint
+{
+  use update;
+  use action GeneratePrint;
+}

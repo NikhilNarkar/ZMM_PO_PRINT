@@ -1,0 +1,4 @@
+@EndUserText.label: 'UI Service for PO Print'
+define service ZSD_PO_PRINT_UI {
+  expose ZC_PO_PRINT as POPrintData;
+}

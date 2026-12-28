@@ -1,0 +1,10 @@
+@EndUserText.label: 'FDP for Purchase Order'
+@ObjectModel.leadingEntity.name: 'ZI_PO_FDP_HDR'
+define service ZSD_PO_FDP {
+  expose ZI_PO_FDP_HDR  as Header;
+  expose ZI_PO_PRINT_VH;
+  expose ZI_PO_TYPE_VH;
+  expose I_Supplier_VH;
+  expose ZI_PO_FDP_ITM  as Items;
+  expose ZI_PO_FDP_TAX  as Taxes;
+}

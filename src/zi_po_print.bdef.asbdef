@@ -1,0 +1,13 @@
+managed implementation in class zbp_po_print unique;
+strict ( 2 );
+
+define behavior for ZI_PO_PRINT alias POPrint
+with unmanaged save
+lock master
+authorization master ( global )
+{
+  update;
+  field ( readonly ) PurchaseOrder;
+
+  action ( features : instance ) GeneratePrint result [1] $self;
+}
