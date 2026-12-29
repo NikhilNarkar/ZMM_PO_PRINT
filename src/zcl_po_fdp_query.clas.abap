@@ -93,7 +93,9 @@ WHEN 'F03'. lv_tnc  = ls_notes-plainlongtext.
       WHEN lv_payterm_note IS NOT INITIAL THEN lv_payterm_note
       ELSE |{ ls_po-incotermsclassification } { ls_po-incotermstransferlocation }| ).
 *    DATA(lv_prc_bss) =  |{ ls_po-incotermsclassification } { ls_po-incotermstransferlocation }|.
-    SELECT SINGLE taxnumber3 FROM i_supplier WHERE supplier = @ls_po-supplier INTO @DATA(lv_gst).
+*    SELECT SINGLE taxnumber3 FROM i_supplier WHERE supplier = @ls_po-supplier INTO @DATA(lv_gst).
+ SELECT SINGLE taxnumber3, suppliername FROM i_supplier WHERE supplier = @ls_po-supplier
+      INTO (@DATA(lv_gst), @DATA(lv_party_full)).
 
     DATA: lv_addressid TYPE ad_addrnum, lv_bp TYPE i_plant-businessplace, lv_gstino TYPE string.
     DATA(ls_first_item) = VALUE #( lt_item[ 1 ] OPTIONAL ).
@@ -386,6 +388,12 @@ WHEN 'F03'. lv_tnc  = ls_notes-plainlongtext.
       IF ls_tax_summary-igst > 0. APPEND VALUE #( PurchaseOrder = lv_po TaxType = 'IGST' Rate = |{ ls_tax_summary-rate }% :| Amount = ls_tax_summary-igst Currency = lv_print_curr ) TO lt_tax. ENDIF.
     ENDLOOP.
 
+     " Barcode content: PO number|Party name
+    " Party = supplier name cut to 40 characters, same value as Gate Entry field TRANS
+    DATA lv_party TYPE c LENGTH 40.
+    lv_party = lv_party_full.
+    DATA(lv_barcode) = |{ lv_po }\|{ lv_party }|.
+
     CASE io_request->get_entity_id( ).
       WHEN 'ZI_PO_FDP_HDR'.
         APPEND VALUE #(
@@ -398,7 +406,8 @@ WHEN 'F03'. lv_tnc  = ls_notes-plainlongtext.
           AgstFrm = lv_afd Rmks = lv_remark State = ls_address-cityname SlsOrgFtr = lv_ftr_addr FtrNo = lv_ftr_no Tnc = lv_tnc
           BillInco = ls_po-IncotermsClassification
           BillIncoLoc = ls_po-IncotermsTransferLocation
-            Ref         = lv_ref
+  Ref         = lv_ref
+          BarcodeText = lv_barcode
 
           " === MAP NEW SPLIT ADDRESS FIELDS ===
           VendorCode    = lv_supl

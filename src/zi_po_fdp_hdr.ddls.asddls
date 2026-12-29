@@ -76,6 +76,8 @@ define root custom entity ZI_PO_FDP_HDR
       ShipToAddrStr   : abap.char(255);
       BillInco : abap.char( 3 );
       BillIncoLoc : abap.char( 28 );
+      // QR code content: <PO number>|<party name>  (scanned in Gate Entry)
+      BarcodeText : abap.char( 60 );
       
 
       Currency        : abap.cuky;
